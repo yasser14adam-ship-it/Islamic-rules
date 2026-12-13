@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask the Sources</title>
+<meta name="claude:search" content="A small search page for Islamic questions. Type a topic such as prayer, fasting, music, smoking, tattoos, parents, jinn or Dajjal and see related Quran verses and Sahih Muslim hadith references. Clean mobile layout with a search bar and result cards.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--text:#1d2a24;--muted:#66736c;--accent:#1f6b4f;--line:#e2ded2;--q:#e6f2ec;--h:#f4ecd8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1a2420;--text:#e8efe9;--muted:#9aa9a0;--accent:#5fc59a;--line:#2a3730;--q:#1c2e26;--h:#2e2a1b}}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1a2420;--text:#e8efe9;--muted:#9aa9a0;--accent:#5fc59a;--line:#2a3730;--q:#1c2e26;--h:#2e2a1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.search{position:relative}
+input{width:100%;padding:14px 16px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);outline:none}
+input:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;max-height:84px;overflow:hidden}.chips.open{max-height:none}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:99px;font-size:.9rem;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:6px}
+.Quran .badge{background:var(--q);color:var(--accent)}
+.Hadith .badge{background:var(--h)}
+.ref{font-weight:600}
+.ar{direction:rtl;text-align:right;font-size:1.25rem;line-height:2;margin:6px 0;font-family:"Amiri","Traditional Arabic",serif}
+.note{color:var(--muted);font-size:.9rem;margin-top:6px}
+a{color:var(--accent)}
+.empty,.disc{color:var(--muted);font-size:.9rem;margin-top:16px}
+
+:root{--gold:#b8902f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#d4af61}}
+:root[data-theme="dark"]{--gold:#d4af61}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><g fill='none' stroke='%23b8924a' stroke-width='1'><rect x='15' y='15' width='30' height='30'/><rect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/><circle cx='30' cy='30' r='4'/></g></svg>")}
+main{position:relative;z-index:1}
+.hero{background:linear-gradient(160deg,#14543f,#0b3326);color:#f3e7c6;text-align:center;padding:26px 16px 34px;margin:-24px -16px 20px;border-radius:0 0 50% 50% / 0 0 34px 34px;border-bottom:3px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bism{font-family:Amiri,"Traditional Arabic",serif;font-size:1.7rem;line-height:1.8;color:#e6c875}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:#e6c875;margin:2px 0 6px}
+.orn::before,.orn::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,#e6c875)}
+.orn::after{transform:scaleX(-1)}
+.hero h1{font-family:Amiri,Georgia,serif;font-size:2rem;color:#fbf1d3;margin:2px 0}
+.hero .sub{color:#cfe3d8;margin:0}
+input{border-color:var(--gold);border-width:1.5px}
+input:focus{box-shadow:0 0 0 3px rgba(184,144,47,.25)}
+.chip{border-color:var(--gold)}
+.chip:hover{background:var(--q)}
+.card{border-left:4px solid var(--gold);position:relative}
+.Quran{border-left-color:var(--accent)}
+.badge::before{content:"✦ "}
+.ar{color:var(--accent);font-family:Amiri,"Traditional Arabic",serif;font-size:1.45rem;border-top:1px dashed var(--gold);border-bottom:1px dashed var(--gold);padding:4px 0}
+.disc{text-align:center;border-top:1px solid var(--gold);padding-top:14px}
+.disc::before{content:"۞";display:block;color:var(--gold);font-size:1.3rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<div class="orn"><span>۞</span></div>
+<h1>Ask the Sources</h1>
+<p class="sub">Search a topic and see what the Quran and Sahih Muslim say about it.</p>
+</header>
+<div class="search"><input id="q" type="search" placeholder='Try "smoking", "tattoo", "riba"…' autocomplete="off"></div>
+<div class="chips" id="chips"></div>
+<button class="chip" id="more" style="margin-top:6px">Show all topics</button>
+<div id="out"></div>
+<p class="disc">This page lists sources only, it does not give a ruling. Scholars differ on music, so ask a trusted scholar. Hadith entries are summaries: always check the numbered link on sunnah.com.</p>
+</main>
+<script>
+var D=[
+{t:"Quran",k:["song","music","singing","haram","halal","instruments","lahw","غناء","موسيقى"],ref:"Surah Luqman 31:6",ar:"وَمِنَ النَّاسِ مَن يَشْتَرِي لَهْوَ الْحَدِيثِ لِيُضِلَّ عَن سَبِيلِ اللَّهِ بِغَيْرِ عِلْمٍ وَيَتَّخِذَهَا هُزُوًا",en:"Mentions those who buy “lahw al-hadith” (idle talk) to mislead from Allah’s path. Some early scholars, such as Ibn Mas'ud, explained this as singing. Others read it as content that misleads, not music itself.",u:"https://quran.com/31/6"},
+{t:"Quran",k:["song","music","singing","laughing","haram","غناء"],ref:"Surah An-Najm 53:59-61",ar:"أَفَمِنْ هَٰذَا الْحَدِيثِ تَعْجَبُونَ ۝ وَتَضْحَكُونَ وَلَا تَبْكُونَ ۝ وَأَنتُمْ سَامِدُونَ",en:"“Samidun” is explained by some, such as Ibn Abbas, as singing or heedlessness. The verse criticizes mocking the message instead of weeping at it.",u:"https://quran.com/53/59-61"},
+{t:"Quran",k:["song","music","voice","satan","instruments","haram"],ref:"Surah Al-Isra 17:64",ar:"وَاسْتَفْزِزْ مَنِ اسْتَطَعْتَ مِنْهُم بِصَوْتِكَ",en:"Addressed to Iblis: “incite whoever you can with your voice.” Some commentators linked “voice” to music. This is an interpretation, not stated in the verse.",u:"https://quran.com/17/64"},
+{t:"Hadith",k:["song","music","singing","eid","girls","halal","allowed","duff","غناء"],ref:"Sahih Muslim 892",en:"On Eid, two girls were singing in Aisha’s home. Abu Bakr objected, but the Prophet ﷺ told him to leave them, because it was a day of festival. Often cited by scholars who allow singing on joyful occasions.",u:"https://sunnah.com/muslim:892"},
+{t:"Hadith",k:["music","instruments","bell","bells","haram","angels","jaras"],ref:"Sahih Muslim 2114",en:"The bell is described as one of the instruments of Satan. Some scholars cite it on instruments, while others say it concerns bells specifically.",u:"https://sunnah.com/muslim:2114"},
+{t:"Hadith",k:["music","instruments","bell","angels","travel","dog"],ref:"Sahih Muslim 2113",en:"Angels do not accompany a group of travelers that has a dog or a bell with it.",u:"https://sunnah.com/muslim:2113"},
+{t:"Hadith",k:["song","singing","voice","quran","beautiful","recitation","mizmar","flute","music","halal","allowed"],ref:"Sahih Muslim 793",en:"The Prophet ﷺ told Abu Musa al-Ash'ari he had been given a “mizmar” (wind instrument) like those of the family of David, meaning a beautiful voice in reciting Quran. Scholars use it to discuss beautiful voices, though it is not about instruments.",u:"https://sunnah.com/muslim:793"},
+{t:"Hadith",k:["song","singing","voice","quran","beautiful","recitation"],ref:"Sahih Muslim 792",en:"Allah listens with special attention to a prophet who recites Quran in a beautiful voice, aloud.",u:"https://sunnah.com/muslim:792"}
+];
+D=D.concat([
+{t:"Quran",k:["smoking","cigarette","cigarettes","vape","vaping","drugs","health","harm","tobacco","shisha"],ref:"Surah Al-Baqarah 2:195",ar:"وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ",en:"“Do not throw yourselves into destruction.” Scholars who rule against smoking usually cite this verse for harm to health. Smoking is not named in the Quran.",u:"https://quran.com/2/195"},
+{t:"Quran",k:["smoking","cigarette","vape","tobacco","food","pure","halal","haram","shisha"],ref:"Surah Al-A'raf 7:157",ar:"وَيُحِلُّ لَهُمُ الطَّيِّبَاتِ وَيُحَرِّمُ عَلَيْهِمُ الْخَبَائِثَ",en:"The Prophet ﷺ makes lawful the good things and forbids the foul. Scholars debate whether tobacco counts as “foul”.",u:"https://quran.com/7/157"},
+{t:"Hadith",k:["smoking","cigarette","smell","mosque","garlic","onion","tobacco","shisha"],ref:"Sahih Muslim 564",en:"Whoever eats garlic or onion should stay away from the mosque, because angels are bothered by what bothers people. Some scholars apply this by analogy to the smell of smoke. Smoking is not named.",u:"https://sunnah.com/muslim:564"},
+{t:"Hadith",k:["tattoo","tattoos","hair extensions","body art","piercing","beauty","wasl"],ref:"Sahih Muslim 2122",en:"The Prophet ﷺ is reported to have cursed the one who tattoos and the one who asks for a tattoo, as well as hair extensions. Chapter: Clothing and Adornment. Check the exact wording at the link.",u:"https://sunnah.com/muslim:2122"},
+{t:"Quran",k:["tattoo","tattoos","body","creation","surgery","beauty","changing"],ref:"Surah An-Nisa 4:119",ar:"فَلَيُغَيِّرُنَّ خَلْقَ اللَّهِ",en:"Satan’s words: “I will command them and they will change Allah’s creation.” Some scholars link this verse to tattoos, so it is an interpretation.",u:"https://quran.com/4/119"},
+{t:"Quran",k:["alcohol","drink","drinking","khamr","wine","beer","gambling","haram","drugs"],ref:"Surah Al-Ma'idah 5:90",ar:"إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ وَالْأَنصَابُ وَالْأَزْلَامُ رِجْسٌ مِّنْ عَمَلِ الشَّيْطَانِ فَاجْتَنِبُوهُ",en:"Intoxicants, gambling, idol-stones and divining arrows are called filth from Satan’s work: avoid them.",u:"https://quran.com/5/90"},
+{t:"Hadith",k:["alcohol","drink","drinking","khamr","intoxicant","drugs","haram","wine"],ref:"Sahih Muslim 2003",en:"Every intoxicant is khamr, and every khamr is forbidden. Chapter: Drinks.",u:"https://sunnah.com/muslim:2003"},
+{t:"Quran",k:["riba","interest","loan","loans","bank","mortgage","money","usury"],ref:"Surah Al-Baqarah 2:275",ar:"وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا",en:"Allah has permitted trade and forbidden riba (usury).",u:"https://quran.com/2/275"},
+{t:"Hadith",k:["riba","interest","loan","bank","mortgage","money","usury"],ref:"Sahih Muslim 1598",en:"The Prophet ﷺ cursed the one who takes riba, the one who gives it, the one who records it and the two witnesses, and said they are alike in guilt.",u:"https://sunnah.com/muslim:1598"},
+{t:"Quran",k:["pork","pig","meat","food","halal","haram","bacon","gelatin"],ref:"Surah Al-Baqarah 2:173",ar:"إِنَّمَا حَرَّمَ عَلَيْكُمُ الْمَيْتَةَ وَالدَّمَ وَلَحْمَ الْخِنزِيرِ",en:"Forbidden: carrion, blood and the flesh of swine, with an exception for real necessity.",u:"https://quran.com/2/173"},
+{t:"Hadith",k:["beard","shaving","mustache","moustache","fitrah","nails","grooming"],ref:"Sahih Muslim 261",en:"Ten things belong to the fitrah (natural way): trimming the mustache, letting the beard grow, using the tooth-stick, and more. Related narrations are close by, so check the numbering at the link.",u:"https://sunnah.com/muslim:261"},
+{t:"Quran",k:["backbiting","gossip","gheebah","talking","slander","speech"],ref:"Surah Al-Hujurat 49:12",ar:"وَلَا يَغْتَب بَّعْضُكُم بَعْضًا",en:"Do not backbite one another. The verse compares it to eating the flesh of one’s dead brother.",u:"https://quran.com/49/12"},
+{t:"Hadith",k:["backbiting","gossip","gheebah","slander","speech"],ref:"Sahih Muslim 2589",en:"Backbiting is defined as mentioning your brother in a way he would dislike. Even if what is said is true, it is backbiting. If it is false, it is slander.",u:"https://sunnah.com/muslim:2589"},
+{t:"Quran",k:["dating","girlfriend","boyfriend","zina","relationship","relationships","premarital","marriage"],ref:"Surah Al-Isra 17:32",ar:"وَلَا تَقْرَبُوا الزِّنَا ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا",en:"Do not approach zina. It is an indecency and an evil path. The wording is “approach”, so scholars often apply it to the steps leading toward it.",u:"https://quran.com/17/32"},
+{t:"Hadith",k:["dating","girlfriend","boyfriend","zina","gaze","looking","relationship","relationships"],ref:"Sahih Muslim 2657",en:"Ibn Abbas reports the Prophet ﷺ said that each person has a share of zina that will be reached: the eyes’ zina is looking, the tongue’s is speaking, and so on. The private part confirms or denies it.",u:"https://sunnah.com/muslim:2657"},
+{t:"Hadith",k:["pictures","photos","photography","drawing","statues","images","dogs","dog"],ref:"Sahih Muslim 2106–2112",en:"A group of narrations in the Book of Clothing and Adornment warns about making images of living beings, and says angels do not enter a house with a dog or a picture. Scholars differ on photography, so read the full chapter.",u:"https://sunnah.com/muslim:2106"},
+{t:"Hadith",k:["silk","gold","men","clothes","clothing","jewelry","ring"],ref:"Sahih Muslim 2069",en:"Narrations in the Book of Clothing say pure silk is not worn by men in this world. Gold for men is covered in nearby entries.",u:"https://sunnah.com/muslim:2069"}
+]);
+var Q=function(k,ref,en,u,ar){var o={t:"Quran",k:k.split(" "),ref:ref,en:en,u:"https://quran.com/"+u};if(ar)o.ar=ar;return o};
+var H=function(k,n,en){return{t:"Hadith",k:k.split(" "),ref:"Sahih Muslim "+n,en:en,u:"https://sunnah.com/muslim:"+n}};
+D=D.concat([
+Q("salah prayer","Surah Ta-Ha 20:14","Establish prayer for My remembrance.","20/14"),
+H("salah prayer",667,"The five daily prayers are compared to bathing in a river at your door five times a day: no dirt is left."),
+H("fajr dawn",725,"The two rak'ahs before Fajr are better than the world and all it contains."),
+H("fajr",656,"Praying Isha in congregation is like half the night in prayer, and Fajr in congregation like the whole night."),
+Q("tahajjud night qiyam","Surah Al-Isra 17:79","Pray part of the night as an extra prayer for you.","17/79"),
+H("tahajjud night qiyam",758,"Allah descends to the lowest heaven in the last third of the night and asks who is calling on Him."),
+Q("wudu ablution purification ghusl bath","Surah Al-Ma'idah 5:6","The verse gives the steps of wudu and tells those in janabah to purify themselves (ghusl).","5/6"),
+H("wudu purification hygiene",223,"Purification is half of faith."),
+H("ghusl bath friday",846,"Ghusl on Friday is stressed for every adult. See the chapter for details."),
+Q("fasting ramadan","Surah Al-Baqarah 2:183","Fasting is prescribed as it was for those before you, so that you may become mindful of Allah.","2/183"),
+Q("ramadan quran","Surah Al-Baqarah 2:185","Ramadan is the month in which the Quran was sent down.","2/185"),
+H("fasting",1151,"Allah says that fasting is for Him and He rewards it. The fasting person has two joys."),
+H("ramadan",1079,"When Ramadan comes, the gates of Paradise are opened, the gates of Hell closed, and devils chained."),
+Q("zakat charity","Surah At-Tawbah 9:60","Lists who may receive zakat: the poor, the needy, collectors and others.","9/60"),
+H("zakat hajj pillars",8,"Hadith of Jibril: Islam is to testify, pray, give zakat, fast Ramadan, and perform Hajj if able."),
+Q("hajj pilgrimage","Surah Al-Imran 3:97","Pilgrimage to the House is a duty owed to Allah by those who are able.","3/97"),
+H("hajj pilgrimage",1350,"Whoever performs Hajj without obscenity or wrongdoing returns like the day his mother bore him."),
+Q("dua supplication","Surah Al-Baqarah 2:186","Allah is near and answers the caller when he calls.","2/186"),
+H("dua supplication",2732,"A believer’s dua for his brother in his absence is answered, and an angel says “the same for you”."),
+Q("dhikr remembrance","Surah Ar-Ra'd 13:28","Hearts find rest in the remembrance of Allah.","13/28"),
+H("dhikr tasbih",597,"After each prayer: SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each, then a completing line, brings forgiveness of sins."),
+Q("friday jumuah","Surah Al-Jumu'ah 62:9","When called to the Friday prayer, hasten to the remembrance of Allah and leave trade.","62/9"),
+H("friday jumuah",854,"The best day on which the sun rises is Friday."),
+H("missed forgot sleep qada",684,"Whoever forgets a prayer or sleeps through it should pray it when he remembers."),
+Q("repentance tawbah","Surah Az-Zumar 39:53","Do not despair of Allah’s mercy: Allah forgives all sins.","39/53"),
+H("repentance tawbah",2744,"Allah is more pleased with a servant’s repentance than a man who finds his lost camel in the desert."),
+Q("istighfar forgiveness","Surah Nuh 71:10","Ask forgiveness of your Lord, He is Ever-Forgiving.","71/10"),
+H("istighfar",2702,"The Prophet ﷺ said he sought Allah’s forgiveness a hundred times a day."),
+Q("gambling","Surah Al-Baqarah 2:219","Wine and gambling hold great sin and some benefit, but the sin is greater.","2/219"),
+H("lying honesty truth",2607,"Truthfulness leads to righteousness and Paradise; lying leads to wickedness and Hellfire."),
+H("lying promises hypocrite",59,"Signs of a hypocrite: when he speaks he lies, when he promises he breaks it, when trusted he betrays."),
+Q("lying honesty truth","Surah At-Tawbah 9:119","Fear Allah and be with the truthful.","9/119"),
+H("cheating fraud",101,"Whoever cheats us is not one of us."),
+Q("stealing theft","Surah Al-Ma'idah 5:38","Gives the punishment for theft, a matter for courts and not individuals.","5/38"),
+H("swearing cursing profanity",2598,"Those who curse a lot will not be witnesses or intercessors on the Day of Resurrection."),
+H("envy jealousy",2563,"Do not envy each other or hate each other; be servants of Allah as brothers."),
+Q("envy jealousy","Surah Al-Falaq 113:5","Seeking refuge from the evil of an envier when he envies.","113/5"),
+H("arrogance pride kibr",91,"No one with an atom’s weight of arrogance in his heart will enter Paradise. Arrogance is rejecting truth and looking down on people."),
+H("fortune astrology horoscope diviner",2230,"If someone goes to a fortune-teller and asks about anything, his prayers are not accepted for forty nights."),
+Q("fortune astrology horoscope","Surah An-Naml 27:65","None in the heavens or earth knows the unseen except Allah.","27/65"),
+Q("black magic sorcery witchcraft","Surah Al-Baqarah 2:102","Mentions sorcery taught by devils and warns against it.","2/102"),
+H("black magic sorcery witchcraft",89,"Sorcery is among the seven destructive sins to avoid."),
+Q("parents mother father","Surah Al-Isra 17:23","Be good to parents; do not even say ‘uff’ to them.","17/23"),
+H("parents mother father",2548,"Asked who deserves the best companionship, the Prophet ﷺ said: your mother, then your mother, then your mother, then your father."),
+Q("neighbors neighbours","Surah An-Nisa 4:36","Be good to the neighbor who is near and the neighbor who is far.","4/36"),
+H("neighbors neighbours",46,"A person whose neighbor is not safe from his harm will not enter Paradise."),
+H("friendship friends company",2628,"A good companion is like a musk seller; a bad one like a blacksmith’s bellows."),
+Q("marriage spouse love","Surah Ar-Rum 30:21","Allah created spouses so you find rest in them, and placed love and mercy between you.","30/21"),
+H("marriage",1400,"Young men who can afford it should marry, and those who cannot should fast."),
+Q("divorce talaq","Surah At-Talaq 65:1","Divorce is to be done at the right time and with care, with the waiting period counted.","65/1"),
+H("divorce talaq",1471,"Ibn Umar divorced his wife during her period; the Prophet ﷺ told him to take her back and divorce only when she is pure."),
+H("kindness gentleness",2592,"Whoever is deprived of gentleness is deprived of good."),
+Q("forgiveness pardon","Surah An-Nur 24:22","Let them pardon and overlook. Do you not love that Allah should forgive you?","24/22"),
+H("forgiveness pardon",2588,"Charity does not decrease wealth, and Allah increases the honor of one who forgives."),
+Q("patience sabr","Surah Al-Baqarah 2:153","Seek help through patience and prayer. Allah is with the patient.","2/153"),
+H("patience sabr gratitude",2999,"A believer’s affairs are all good: grateful in ease, patient in hardship."),
+H("modesty haya",35,"Faith has over seventy branches, and modesty is a branch of faith."),
+H("anger",2609,"The strong one is not the one who wrestles, but the one who controls himself in anger."),
+Q("promises keeping","Surah Al-Isra 17:34","Fulfil the covenant: you will be asked about it.","17/34"),
+H("sleep",2710,"When you go to bed, make wudu, lie on your right side and say the dua of sleep."),
+H("dreams",2263,"A good dream is one of the parts of prophecy."),
+H("eating right hand food",2020,"When one of you eats, he should eat with his right hand, because Satan eats with his left."),
+H("drinking water standing",2024,"The Prophet ﷺ forbade drinking while standing, in this narration."),
+H("hygiene teeth miswak siwak",252,"If it were not hard on my ummah, I would have commanded the siwak at every prayer."),
+Q("clothing dress","Surah Al-A'raf 7:26","Allah gave clothes to cover you and for adornment, and the clothing of righteousness is best.","7/26"),
+H("clothing dress garment",2085,"Allah will not look at the one who drags his garment out of arrogance."),
+H("perfume scent",2253,"Whoever is offered perfume should not refuse it, as it is light to carry and sweet-smelling."),
+H("haircuts hair shaving",2120,"The Prophet ﷺ forbade qaza’: shaving part of a boy’s head and leaving part."),
+H("cats pets animals",2242,"A woman was punished for a cat she tied up and starved."),
+H("dogs pets",1574,"Whoever keeps a dog other than for hunting, herding or farming loses a qirat of reward every day."),
+H("dogs pets",279,"If a dog licks one’s vessel, wash it seven times, the first with earth."),
+Q("social idle","Surah Al-Mu'minun 23:3","Believers are those who turn away from idle talk.","23/3"),
+Q("time wasting","Surah Al-Asr 103:1-3","By time, mankind is in loss, except those who believe, do good, and urge truth and patience.","103/1-3"),
+H("social speech media",47,"Whoever believes in Allah and the Last Day should speak good or keep silent."),
+Q("judgment day","Surah Az-Zalzalah 99:7-8","Whoever does an atom’s weight of good will see it, and likewise of evil.","99/7-8"),
+H("judgment day",2864,"On the Day of Resurrection the sun will be brought close to people."),
+Q("paradise jannah","Surah As-Sajdah 32:17","No soul knows what joys have been hidden for them as reward.","32/17"),
+H("paradise jannah",2824,"Allah says: I prepared for My righteous servants what no eye has seen and no ear has heard."),
+Q("hellfire jahannam hell","Surah At-Tahrim 66:6","Protect yourselves and your families from a Fire.","66/6"),
+H("hellfire jahannam hell",2843,"The fire of this world is one seventieth of Hellfire."),
+Q("angels prophets messengers","Surah Al-Baqarah 2:285","Belief includes angels, books and messengers. We make no distinction between any of His messengers.","2/285"),
+H("angels jinn",2996,"Angels were created from light, jinn from smokeless fire, and Adam from what has been described to you."),
+Q("jinn","Surah Adh-Dhariyat 51:56","I created jinn and mankind only to worship Me.","51/56"),
+Q("shaytan satan","Surah Fatir 35:6","Satan is an enemy to you, so treat him as an enemy.","35/6"),
+H("shaytan satan",2812,"Satan has lost hope of being worshipped in the Arabian peninsula, but works through discord."),
+H("signs hour",2901,"The Hour will not come until ten signs appear, including the smoke, the Dajjal, the sun rising in the west, and Jesus’ return."),
+H("dajjal kahf surah",809,"Whoever memorizes the first ten verses of Surah Al-Kahf is protected from the Dajjal."),
+Q("muhammad prophet","Surah Al-Ahzab 33:21","In the Messenger of Allah you have an excellent example.","33/21"),
+H("muhammad prophet",2278,"I will be the master of the children of Adam on the Day of Resurrection."),
+H("prophets jesus",2365,"The Prophet ﷺ said he is closest to Jesus son of Mary, and the prophets are brothers with one religion."),
+Q("quran","Surah Al-Hijr 15:9","We sent down the reminder (the Quran) and We will protect it.","15/9"),
+H("quran recitation",798,"The one skilled in the Quran is with the noble angels; the one who struggles reciting it gets double reward."),
+Q("ayatul kursi","Surah Al-Baqarah 2:255","The Throne Verse.","2/255","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ"),
+H("ayatul kursi",810,"Ubayy was told that the greatest verse in the Quran is Ayat al-Kursi."),
+Q("laylatul qadr power night","Surah Al-Qadr 97:1-3","The Night of Qadr is better than a thousand months.","97/1-3"),
+H("laylatul qadr",1174,"In the last ten nights of Ramadan the Prophet ﷺ stayed awake, woke his family and strove harder."),
+Q("death","Surah Al-Imran 3:185","Every soul will taste death.","3/185"),
+H("death grave",976,"The Prophet ﷺ told people to visit graves, because they remind of the Hereafter."),
+H("death",916,"Prompt your dying with: La ilaha illa Allah.")
+]);
+var T=["Salah","Fajr","Tahajjud","Wudu","Ghusl","Fasting","Ramadan","Zakat","Hajj","Dua","Dhikr","Friday Prayer","Missed Prayers","Repentance","Istighfar","Gambling","Lying","Cheating","Stealing","Swearing","Backbiting","Envy","Arrogance","Fortune Telling","Astrology","Black Magic","Music Instruments","Drawing","Wearing Gold","Silk for Men","Parents","Neighbors","Friendship","Marriage","Divorce","Kindness","Forgiveness","Patience","Honesty","Modesty","Jealousy","Anger","Gossip","Keeping Promises","Sleep","Dreams","Eating with the Right Hand","Drinking Water","Hygiene","Clothing","Perfume","Beard","Haircuts","Pets","Cats","Dogs","Photography","Social Media","Time Wasting","Day of Judgment","Paradise (Jannah)","Hellfire (Jahannam)","Angels","Jinn","Shaytan","Signs of the Hour","Dajjal","Prophet Muhammad ﷺ","Other Prophets","The Quran","Surah Al-Kahf","Ayatul Kursi","Laylatul Qadr","Death","Smoking","Tattoo","Alcohol","Riba","Pork","Dating","Pictures"];
+document.getElementById("more").onclick=function(){var c=document.getElementById("chips");c.classList.toggle("open");this.textContent=c.classList.contains("open")?"Show fewer":"Show all topics"};
+var q=document.getElementById("q"),out=document.getElementById("out"),chips=document.getElementById("chips");
+T.forEach(function(w){var b=document.createElement("button");b.className="chip";b.textContent=w;b.onclick=function(){q.value=w;go()};chips.appendChild(b)});
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(){
+var v=q.value.trim().toLowerCase();out.innerHTML="";if(!v)return;
+var r=D.filter(function(e){return e.k.some(function(x){return x.indexOf(v)>-1||v.indexOf(x)>-1})||e.en.toLowerCase().indexOf(v)>-1});
+if(!r.length){out.innerHTML='<p class="empty">No entries yet for “'+esc(v)+'”. Try one of the topics above.</p>';return}
+r.sort(function(a,b){return a.t<b.t?-1:1});
+out.innerHTML=r.map(function(e){return '<div class="card '+e.t+'"><span class="badge">'+(e.t=="Hadith"?"Sahih Muslim":"Quran")+'</span><div class="ref">'+e.ref+'</div>'+(e.ar?'<div class="ar">'+e.ar+'</div>':'')+'<div class="note">'+e.en+'</div><div class="note"><a href="'+e.u+'" target="_blank" rel="noopener">Read the full source ↗</a></div></div>'}).join("");
+}
+q.addEventListener("input",go);
+</script>
+</body>
+</html>
